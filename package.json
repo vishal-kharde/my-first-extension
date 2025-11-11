@@ -1,0 +1,79 @@
+{
+  "name": "ubs-review",
+  "displayName": "UBS Review",
+  "description": "Your friendly neighborhood code review assistant 🍐",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ubs-review.reviewChanges",
+        "title": "🍐 Review Changes",
+        "category": "UBS Review"
+      },
+      {
+        "command": "ubs-review.toggleAutoReview",
+        "title": "🍐 Toggle Auto Review",
+        "category": "UBS Review"
+      },
+      {
+        "command": "ubs-review.toggleReviewComments",
+        "title": "🍐 Toggle Review Comments",
+        "category": "UBS Review"
+      }
+    ],
+    "menus": {
+      "command-palette": [
+        {
+          "command": "ubs-review.reviewChanges",
+          "when": "pearReview.isReady"
+        },
+        {
+          "command": "ubs-review.toggleAutoReview"
+        },
+        {
+          "command": "ubs-review.toggleReviewComments"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "UBS Review",
+      "properties": {
+        "pearReview.autoReview": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically review code when files are saved"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "18.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.1",
+    "@typescript-eslint/parser": "^6.13.1",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.2"
+  },
+  "dependencies": {
+    "simple-git": "^3.21.0"
+  }
+}
